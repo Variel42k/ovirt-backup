@@ -581,9 +581,15 @@ cmd_build() {
     # и работать в любом поддерживаемом дистрибутиве независимо от версии libc.
     step "бинари"
     LDFLAGS="-s -w -X main.version=$VERSION"
-    for c in ovirt-backup-server jvbackup jhvirt-keycloak-helper jhvirt-frontend; do
+    BINARIES="ovirt-backup-server jvbackup jhvirt-keycloak-helper jhvirt-frontend"
+    if [ "$GOOS" = linux ]; then
+        BINARIES="$BINARIES jhvirt-disk-transfer"
+    fi
+    for c in $BINARIES; do
+        BINARY="${OUT#"$ROOT"/}/bin/$c$SUFFIX"
         CGO_ENABLED=0 GOOS="$GOOS" GOARCH="$GOARCH" \
-            go build -trimpath -ldflags "$LDFLAGS" -o "$OUT/bin/$c$SUFFIX" "./cmd/$c"
+            go build -trimpath -ldflags "$LDFLAGS" -o "$BINARY" "./cmd/$c"
+        [ -s "$BINARY" ] || die "не найден собранный бинарь $c$SUFFIX"
         say "    $c$SUFFIX"
     done
 

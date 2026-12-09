@@ -73,6 +73,7 @@ var guidePlacements = map[string]guidePlacement{
 	"PLAN-OVIRT-TRANSFER.md": {"Архитектура", 45, "move_up"},
 	"VM-MIGRATION.md":        {"Эксплуатация", 15, "move_up"},
 	"CLUSTER-RECOVERY.md":    {"Эксплуатация", 16, "health_and_safety"},
+	"DISK-TRANSFER.md":       {"Эксплуатация", 17, "storage"},
 	"PLAN-RECOVERY.md":       {"Архитектура", 40, "timeline"},
 	"API.md":                 {"Справочник API", 10, "api"},
 }

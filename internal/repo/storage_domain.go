@@ -473,6 +473,13 @@ func (b *domainRepository) GetRange(ctx context.Context, key string, offset, len
 		for start < end {
 			n := min(int64(4<<20), end-start)
 			if _, err := s.data.ReadRange(readCtx, domainDataOffset+start, n, w); err != nil {
+				// Closing the transfer can return an HTTP error before the
+				// asynchronous cancellation callback reaches this reader.
+				if closeErr := b.ctx.Err(); closeErr != nil {
+					err = closeErr
+				} else if cancelErr := readCtx.Err(); cancelErr != nil {
+					err = cancelErr
+				}
 				_ = pw.CloseWithError(err)
 				return
 			}

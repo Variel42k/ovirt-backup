@@ -37,7 +37,11 @@ func (s *Server) handleCompressionPreview(w http.ResponseWriter, r *http.Request
 			message = "Превышено время оценки; проверьте доступность виртуализации и результат очистки временных ресурсов. " + err.Error()
 		}
 		s.audit(r, "backup.compression.preview", model.ScopeVM, r.PathValue("vmID"), false, message)
-		if message==err.Error(){s.writeError(w,r,err)}else{s.writeError(w,r,badRequest("%s",message))}
+		if message == err.Error() {
+			s.writeError(w, r, err)
+		} else {
+			s.writeError(w, r, badRequest("%s", message))
+		}
 		return
 	}
 	s.audit(r, "backup.compression.preview", model.ScopeVM, r.PathValue("vmID"), true, "ограниченная выборка без сохранения копии")

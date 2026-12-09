@@ -164,7 +164,7 @@ if [ "$WANT_K8S" -eq 1 ]; then
     install -d -m 0700 -o "$USER_NAME" -g "$(id -gn "$USER_NAME")" "$HOME_DIR/.kube"
     say ""
     say "Учётная запись kubectl (выполняет администратор кластера):"
-    say "  kubectl apply -f $HERE/k8s-rbac.yaml   # замените пространство имён"
+    say "  kubectl apply -f $HERE/k8s-rbac.yaml   # укажите пространство имён и имена подов в resourceNames"
     say "  kubectl -n <ns> create token jhvirt-db-dump --duration=8760h"
     say "Положите kubeconfig с этим токеном в $HOME_DIR/.kube/config (владелец $USER_NAME, 0600)."
 fi

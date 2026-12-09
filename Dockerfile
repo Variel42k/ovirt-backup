@@ -11,7 +11,7 @@ RUN npm run build:fast
 
 # Сборка бинаря. CGO не нужен ни для чего, поэтому образ получается
 # статическим и не тянет за собой libc сборочного дистрибутива.
-FROM docker.io/library/golang:1.27.3-alpine@sha256:d200d2dd76b03a99b52651fd1325aff7dcd35422c35c01bac56571b0507f3deb AS go-base
+FROM docker.io/library/golang:1.27.5-alpine@sha256:373193bcdbf03ded14f4fce730caddd5fd877bebf719d7829c50a75589e45c8d AS go-base
 
 FROM go-base AS frontend-build
 WORKDIR /build

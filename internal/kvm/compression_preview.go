@@ -63,7 +63,14 @@ func (d *Driver) SampleCompression(ctx context.Context, name, id string, r *back
 	space := d.conn.NewScratchSpace(d.cfg.ScratchDir)
 	defer space.Close()
 	guard := startScratchGuard(guardCtx, scratchCheckInterval, scratchReserve(free), d.scratchSampler(dom, space), stop, d.log)
-	defer func(){_,fired:=guard.Stop();if fired!=nil{output=nil;descriptions=nil;resultErr=fired}}()
+	defer func() {
+		_, fired := guard.Stop()
+		if fired != nil {
+			output = nil
+			descriptions = nil
+			resultErr = fired
+		}
+	}()
 	ctx = guardCtx
 	readLimit := 32
 	if maxReadMBps > 0 && maxReadMBps < readLimit {

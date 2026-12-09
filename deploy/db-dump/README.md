@@ -10,7 +10,7 @@
 | `setup.sh` | пользователь, ключ с `restrict,command`, роль в СУБД, настройки |
 | `db-dump.conf.example` | `/etc/jhvirt/db-dump.conf`: восстановление, сокет, исключения |
 | `db-dump-k8s.conf.example` | профиль `/etc/jhvirt/db-dump.d/ПОЛЬЗОВАТЕЛЬ.conf` для СУБД в поде |
-| `k8s-rbac.yaml` | учётная запись kubectl: только поиск пода и `exec` в одном пространстве имён |
+| `k8s-rbac.yaml` | учётная запись kubectl для поиска подов и `exec` в явно перечисленных подах СУБД |
 
 ```bash
 sudo sh setup.sh --pubkey jhvirt.pub --postgresql
@@ -22,6 +22,12 @@ sudo sh setup.sh --pubkey jhvirt.pub --postgresql
 ```bash
 sudo sh setup.sh --pubkey jhvirt.pub --kubernetes --user jhvirt_dump_shop
 ```
+
+Перед применением `k8s-rbac.yaml` укажите пространство имён и замените
+`postgres-0` в `resourceNames` на имена подов СУБД. При выборе ведущего
+экземпляра по селектору перечислите все поды, которые могут стать ведущими.
+После смены имён подов обновите Role. Право `pods/exec` позволяет запускать
+команды внутри разрешённых подов, поэтому ограничьте доступ к kubeconfig.
 
 Публичный ключ — пара к приватному, который вводится в интерфейсе службы
 (**Дампы СУБД → Хост СУБД**). Затем в интерфейсе: «Получить» ключ хоста,

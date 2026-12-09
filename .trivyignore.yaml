@@ -1,0 +1,7 @@
+misconfigurations:
+  - id: KSV-0053
+    paths:
+      - deploy/db-dump/k8s-rbac.yaml
+    statement: >-
+      The optional database dump helper uses kubectl exec. Its namespace Role
+      grants access only to the named database pods in resourceNames.

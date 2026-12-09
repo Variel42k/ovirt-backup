@@ -113,7 +113,14 @@ func (e *Engine) SampleOVirtCompression(ctx context.Context, srv *model.Server, 
 	guardCtx, stop := context.WithCancelCause(ctx)
 	defer stop(nil)
 	guard := startDomainGuard(guardCtx, domainCheckInterval, client.GetStorageDomain, storageDomainIDs(selected), stop)
-	defer func(){_,fired:=guard.Stop();if fired!=nil{output=nil;descriptions=nil;resultErr=fired}}()
+	defer func() {
+		_, fired := guard.Stop()
+		if fired != nil {
+			output = nil
+			descriptions = nil
+			resultErr = fired
+		}
+	}()
 	ctx = guardCtx
 	readLimit := 32
 	if e.cfg.Transfer.MaxReadMBps > 0 && e.cfg.Transfer.MaxReadMBps < readLimit {

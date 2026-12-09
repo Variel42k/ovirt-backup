@@ -115,7 +115,8 @@ func TestCompressionCleanupClosesOnlyItsOwnSourceAndTransfers(t *testing.T) {
 	})
 	mux.HandleFunc("GET /ovirt-engine/api/vms/vm/backups/own", func(w http.ResponseWriter, r *http.Request) { fmt.Fprint(w, `{"id":"own","phase":"succeeded"}`) })
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		mu.Lock();defer mu.Unlock()
+		mu.Lock()
+		defer mu.Unlock()
 		mutations = append(mutations, r.Method+" "+r.URL.Path)
 		fmt.Fprint(w, `{}`)
 	})
@@ -129,7 +130,9 @@ func TestCompressionCleanupClosesOnlyItsOwnSourceAndTransfers(t *testing.T) {
 	if err := engine.CleanupOVirtCompression(context.Background(), srv, "vm", resources); err != nil {
 		t.Fatal(err)
 	}
-	mu.Lock();joined := strings.Join(mutations, "\n");mu.Unlock()
+	mu.Lock()
+	joined := strings.Join(mutations, "\n")
+	mu.Unlock()
 	if strings.Contains(joined, "foreign") || !strings.Contains(joined, "own-transfer/cancel") || !strings.Contains(joined, "backups/own/finalize") || !strings.Contains(joined, "checkpoints/own-checkpoint") {
 		t.Fatalf("incorrect cleanup:\n%s", joined)
 	}

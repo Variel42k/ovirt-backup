@@ -9,13 +9,13 @@
 ```
 
 ```
-готово: dist/ovirt-backup-1.0.0-linux-amd64.run (14M)
+готово: dist/ovirt-backup-1.0.0-linux-amd64.run
 ```
 
-Внутри — три статических бинаря (`ovirt-backup-server`, `jvbackup`,
-`jhvirt-keycloak-helper`), веб-интерфейс, конфигурация, systemd units и установщик.
-Первые два запускаются пользователем или службой; третий — host helper
-встроенного Keycloak.
+Внутри Linux-комплекта — статические бинарные файлы, веб-интерфейс,
+конфигурация, модули systemd и установщик. Для запуска
+[`jhvirt-disk-transfer`](DISK-TRANSFER.md) на исходном хосте извлеките комплект
+опцией `--extract` и скопируйте бинарный файл из `bin/`.
 
 ---
 
@@ -133,7 +133,9 @@ ovirt-backup-1.0.0-linux-amd64/
 ├── bin/
 │   ├── ovirt-backup-server     сервис с веб-интерфейсом
 │   ├── jvbackup                автономный CLI: бэкап, проверка, восстановление
-│   └── jhvirt-keycloak-helper  host helper встроенного Keycloak
+│   ├── jhvirt-keycloak-helper  host helper встроенного Keycloak
+│   ├── jhvirt-frontend         автономный веб-интерфейс
+│   └── jhvirt-disk-transfer    мастер переноса дисков oVirt (Linux)
 ├── web/dist/                   собранный интерфейс
 ├── config/ovirt-backup.yaml    конфигурация по умолчанию
 ├── systemd/jhvirt.service      юнит
